@@ -57,10 +57,13 @@ Designed to replace expensive cloud-based VMS analytics with an on-device altern
 
 ---
 
-## Demo Screenshots
+## Demo
 
-### PyQt5 Live Dashboard
-2x2 camera grid with YOLO detection overlays, zone polygons, and real-time event log table.
+### Live Dashboard (PyQt5)
+
+![Dashboard Preview](demo/dashboard_preview.png)
+
+**[Watch the full demo video](demo/dashboard_demo.mp4)** -- 30-second recording of the live PyQt5 dashboard running on Jetson Orin Nano with 4 simultaneous camera streams and real-time YOLO detection.
 
 | Camera | Scene | Purpose |
 |--------|-------|---------|
