@@ -1,0 +1,61 @@
+version: '3.8'
+
+services:
+  mqtt:
+    image: eclipse-mosquitto:2
+    volumes:
+      - mosquitto_data:/mosquitto/data
+    network_mode: host
+    restart: unless-stopped
+
+  pipeline:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=all
+      - MQTT_HOST=localhost
+      - MQTT_PORT=1883
+    volumes:
+      - ../pipeline/config:/app/pipeline/config
+      - ../snapshots:/app/snapshots
+      - ../model/engine:/app/model/engine
+      - /tmp/argus_socket:/tmp/argus_socket
+    network_mode: host
+    depends_on:
+      - mqtt
+    restart: unless-stopped
+    command: python3 -m pipeline.main --config-dir pipeline/config --snapshot-dir snapshots
+
+  backend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    environment:
+      - MQTT_HOST=localhost
+      - MQTT_PORT=1883
+      - SNAPSHOT_DIR=snapshots
+    volumes:
+      - ../snapshots:/app/snapshots
+      - ../data:/app/data
+      - ../pipeline/config:/app/pipeline/config
+    network_mode: host
+    depends_on:
+      - mqtt
+    restart: unless-stopped
+    command: uvicorn backend.api:app --host 0.0.0.0 --port 8000
+
+  dashboard:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    network_mode: host
+    depends_on:
+      - backend
+    restart: unless-stopped
+    command: npx serve dashboard/dist -l 3000
+
+volumes:
+  mosquitto_data:

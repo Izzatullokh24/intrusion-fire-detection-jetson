@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+*.pt
+*.onnx
+*.engine
+
+# Model files (large binaries)
+model/engine/
+DeepStream-Yolo/
+*.weights
+
+# Data & runtime
+data/
+snapshots/
+runs/
+
+# Node.js
+dashboard/node_modules/
+dashboard/dist/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+*.env
+
+# Private project docs (not for public repo)
+CLAUDE.md
+SKILL.md
+reference.md
+
+# Demo results (keep videos, skip generated results)
+demo/results/
+demo/screenshots/
+
+# Logs
+*.log
+nohup.out
+dashboard/src/assets/
+dashboard/public/icons.svg
+dashboard/README.md

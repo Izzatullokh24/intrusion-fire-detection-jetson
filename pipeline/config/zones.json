@@ -1,0 +1,37 @@
+{
+  "zones": [
+    {
+      "id": "server_room",
+      "name": "Server Room",
+      "stream_id": 0,
+      "polygon": [[120,80],[640,80],[640,480],[120,480]],
+      "mode": "always_restricted",
+      "schedule": null,
+      "alert_tier": "HIGH"
+    },
+    {
+      "id": "warehouse_floor",
+      "name": "Warehouse Floor",
+      "stream_id": 1,
+      "polygon": [[0,200],[1280,200],[1280,720],[0,720]],
+      "mode": "scheduled",
+      "schedule": {
+        "restricted_from": "20:00",
+        "restricted_until": "07:00"
+      },
+      "alert_tier": "MEDIUM"
+    },
+    {
+      "id": "main_entrance",
+      "name": "Main Entrance",
+      "stream_id": 2,
+      "polygon": [[400,300],[880,300],[880,720],[400,720]],
+      "mode": "scheduled",
+      "schedule": {
+        "restricted_from": "22:00",
+        "restricted_until": "06:00"
+      },
+      "alert_tier": "MEDIUM"
+    }
+  ]
+}
